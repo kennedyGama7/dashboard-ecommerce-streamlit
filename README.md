@@ -2,6 +2,10 @@
 
 Dashboard **interativo** em Python para acompanhar vendas, entregas e satisfação de **~96 mil pedidos reais** de um marketplace brasileiro (dados públicos da Olist, 2017–2018).
 
+[![Abrir no Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dashboard-olist-kennedygama7.streamlit.app/)
+
+🔗 **Veja funcionando:** https://dashboard-olist-kennedygama7.streamlit.app/
+
 ![Dashboard](imagens/dashboard.png)
 
 ## 🎯 Para que serve
