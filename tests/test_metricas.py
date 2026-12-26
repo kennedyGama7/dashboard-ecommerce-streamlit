@@ -58,3 +58,11 @@ def test_nota_cai_com_entrega_demorada(vendas):
     notas = metricas.nota_por_tempo_entrega(vendas).set_index("faixa")["nota_media"]
     assert notas["até 7"] == 5.0
     assert notas["mais de 30"] == 1.0
+
+
+def test_resumo_por_estado_conta_pedidos_e_mediana(vendas):
+    resumo = metricas.resumo_por_estado(vendas)
+    assert list(resumo["estado"]) == ["SP", "RJ"]   # SP tem mais pedidos, vem primeiro
+    sp = resumo.set_index("estado").loc["SP"]
+    assert sp["pedidos"] == 2                         # pedidos A e C (A tem 2 itens, conta 1 vez)
+    assert sp["dias_entrega"] == 22.5                 # mediana de 5 e 40 dias
